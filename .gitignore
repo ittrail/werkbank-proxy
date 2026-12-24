@@ -1,0 +1,4 @@
+node_modules/
+paket/
+dist-test/
+*.log

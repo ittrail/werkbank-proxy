@@ -1,0 +1,33 @@
+/* Seite /statistik: eine Farbe für die Mengen, Schrift nie in dieser Farbe. */
+:root { --menge: #2A62B8; --spur: #C9D8EF; }
+@media (prefers-color-scheme: dark) { :root { --menge: #5B93DE; --spur: #26405F; } }
+h1 { padding-bottom: 22px; }
+.zahlen { height: auto; padding: 30px 40px; }
+.zahlen dl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 28px; margin: 0; }
+.zahlen .schild { flex: 1 1 210px; padding: 14px 34px 12px; }
+.zahlen dt { font-size: 17px; font-weight: 600; }
+.zahlen dd { margin: 0; font-size: 36px; line-height: 1.15; }
+.inhalt { padding-top: 30px; }
+.inhalt h2 { margin-bottom: 6px; }
+.grenze, .verlauf, .quelle { grid-column: 1 / -1; }
+svg.messer, svg.saeulen, svg.saeulen svg { display: block; width: 100%; }
+.messer { margin-top: 14px; }
+.spur { fill: var(--spur); }
+.balken { fill: var(--menge); }
+.hilfe { stroke: var(--linie); }
+.grund { stroke: var(--linie2); }
+.saeulen text { font: 14px var(--schrift); fill: var(--ink2); }
+.saeulen .meist { font-size: 15px; fill: var(--ink); }
+.feld { fill: transparent; }
+.tag:hover .feld { fill: var(--tisch2); }
+details { margin-top: 10px; }
+summary { width: fit-content; padding: 9px 12px 9px 0; cursor: pointer; }
+details:not([open]) table { display: none; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { padding-bottom: 6px; color: var(--ink2); font-size: 15px; text-align: left; }
+th, td { padding: 7px 0 7px 16px; border-bottom: 1px solid var(--linie); text-align: right; vertical-align: top; }
+th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+thead th, thead th:first-child { font-weight: 600; white-space: nowrap; }
+@media (max-width: 820px) { .zahlen { padding: 24px 22px; } }
+@media (max-width: 480px) { .zahlen dl { gap: 12px; } .zahlen .schild { padding: 9px 30px 7px; } .zahlen dd { font-size: 28px; } }
+@media (forced-colors: active) { .balken { fill: CanvasText; } .spur { fill: Canvas; stroke: CanvasText; } }

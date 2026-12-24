@@ -1,0 +1,69 @@
+{
+  "ausnahmen": [
+    {
+      "regel": "seo/noindex",
+      "seite": "/koppeln",
+      "grund": "Seite für Einmal-Links: Ohne den Teil nach dem # hat niemand etwas davon, sie soll nicht in Suchmaschinen stehen"
+    },
+    {
+      "regel": "seo/json-ld",
+      "seite": "/koppeln",
+      "grund": "Nicht im Suchindex, strukturierte Daten hätten keinen Leser"
+    },
+    {
+      "regel": "lighthouse/seo",
+      "seite": "/koppeln",
+      "grund": "Die Einladungsseite ist absichtlich nicht für Suchmaschinen da"
+    },
+    {
+      "regel": "seo/noindex",
+      "seite": "/statistik",
+      "grund": "Seite hinter einem Kennwort, sie gehört in keine Suchmaschine"
+    },
+    {
+      "regel": "seo/json-ld",
+      "seite": "/statistik",
+      "grund": "Nicht im Suchindex, strukturierte Daten hätten keinen Leser"
+    },
+    {
+      "regel": "lighthouse/seo",
+      "seite": "/statistik",
+      "grund": "Die Statistik ist absichtlich nicht für Suchmaschinen da"
+    },
+    {
+      "regel": "seo/canonical",
+      "seite": "/statistik",
+      "grund": "Seite hinter einem Kennwort, es gibt sie auf jedem Proxy unter seinem eigenen Namen"
+    },
+    {
+      "regel": "seo/teilen",
+      "seite": "/statistik",
+      "grund": "Seite hinter einem Kennwort, für eine Vorschau beim Teilen kommt niemand an sie heran"
+    },
+    {
+      "regel": "impeccable/low-contrast",
+      "text": "div.schild",
+      "seite": "/statistik",
+      "grund": "Das Werkzeug hält die Farbe der aufgemalten Nieten (#5D6A62) für den Untergrund. Die Schrift steht auf dem hellen Blech"
+    },
+    {
+      "regel": "impeccable/nested-cards",
+      "text": "div.schild",
+      "seite": "/statistik",
+      "grund": "Die Blechschilder auf der Lochwand sind das Bild aller Seiten des Proxys, hier tragen sie die drei wichtigsten Zahlen"
+    },
+    {
+      "regel": "lighthouse/seo",
+      "text": "(mindestens 100): robots-txt",
+      "grund": "Lighthouse lädt robots.txt aus der Seite heraus, das sperrt ihre strenge Content-Security-Policy. Für ein Prüfwerkzeug wird sie nicht gelockert"
+    }
+  ],
+  "woerter": [
+    "Werkbank",
+    "Werkbanken",
+    "Proxy",
+    "Proxys",
+    "IT-Trail",
+    "koppeln"
+  ]
+}

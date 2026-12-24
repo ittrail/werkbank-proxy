@@ -1,0 +1,41 @@
+# Werkbank-Proxy auf Sitebin: ein Dienst, kein Zugang nach draußen, keine Datenbank.
+services:
+  app:
+    image: alpine-node-22
+    # Von den 512 MB braucht der Proxy das meiste für Puffer außerhalb des JavaScript-Speichers
+    command: ["node", "--max-old-space-size=192", "start.cjs"]
+    working_dir: /usr/src/app
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATEN_ORDNER: /data
+      # Davor steht genau ein Proxy, das Caddy von Sitebin. Ohne diese Zeile zählten alle Geräte als eine einzige Adresse.
+      VERTRAUTER_PROXY: "1"
+      # Nach dieser Uhr beginnt ein neuer Tag, für die Tagesgrenzen und für die Statistik
+      TZ: "Europe/Vienna"
+      # Den Proxy darf jeder benutzen, der Werkbank hat. Die Zahlen hier und warum sie so sind: README, „Offen für alle“.
+      # Mehr offene Verbindungen passen bei einem gezielten Angriff nicht sicher in 512 MB
+      VERBINDUNGEN_GESAMT: "1500"
+      # Ein Büro mit zehn PCs und zehn Handys braucht höchstens 240. Im Mobilfunk teilen sich Hunderte eine Adresse
+      VERBINDUNGEN_JE_IP: "600"
+      ANMELDUNGEN_JE_MINUTE: "300"
+      NEUE_GERAETE_JE_IP: "200"
+      # Durchgereicht am Tag. 500 GB sind rund ein Zwanzigstel dessen, was eine Leitung mit 1 GBit/s in jede Richtung schafft
+      DATEN_GB_GESAMT: "500"
+      DATEN_GB_JE_IP: "100"
+      DATEN_GB_JE_TAG: "50"
+      # In der Sekunde. Mit Sitebins halbem Prozessorkern schafft der Proxy zusammen 16 MB in kleinen bis 50 MB in großen Stücken
+      TEMPO_MB_JE_IP: "10"
+      # Das Büro oben kommt auf 130 Kennungen, wenn alle ihre Listen neu melden
+      NEUE_KENNUNGEN_JE_IP: "1000"
+      # Anmeldungen gelten nur unter diesem Namen, nicht unter dem der Site. Bei einer eigenen Adresse hier ändern.
+      HOSTNAMEN: "werkbank-proxy.ittrail.cloud"
+      # Wer hinein darf. npm run build setzt die Werte ein: den Code, der in jeder Werkbank steckt, und den eigenen aus dem Benutzerordner.
+      # Für eine Übergangszeit kann ein alter öffentlicher dazwischen stehen. Mit "" ist der Proxy offen, auch für alles, was keine Werkbank ist.
+      ZUGANGSCODE: "{öffentlicher Code}, {eigener Code}"
+      # Für die Seite /statistik, aus dem Benutzerordner. Fehlt es, gibt es die Seite nicht.
+      STATISTIK_KENNWORT: "{Kennwort}"
+    volumes:
+      - app:/usr/src/app:ro      # Ordner "app" der Site: start.cjs und seiten/, nur lesen
+      - daten:/data              # Ordner "daten" der Site: eine kleine Datei je Gerät, legt Sitebin selbst an
+    http: [3000]

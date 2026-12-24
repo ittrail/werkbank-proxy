@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de" data-seite="start">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkbank-Proxy: verbindet zwei Werkbanken</title>
+<meta name="title-en" content="Werkbank proxy: connects two Werkbanks">
+<meta name="description" content="Dieser Server stellt die Leitung zwischen zwei PCs mit Werkbank her. Was er dabei sieht und was nicht, steht auf dieser Seite.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3E5246">
+<link rel="canonical" href="https://werkbank-proxy.ittrail.cloud/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="Der Proxy für Werkbank">
+<meta property="og:description" content="Stellt die Leitung zwischen zwei PCs mit Werkbank her und reicht nur verschlüsselte Daten weiter.">
+<meta property="og:url" content="https://werkbank-proxy.ittrail.cloud/">
+<meta property="og:image" content="https://werkbank-proxy.ittrail.cloud/teilen.png">
+<meta property="og:image:alt" content="Zwei Blechschilder auf einer grünen Lochwand, verbunden mit einem Kabel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="werkbank.png">
+<link rel="stylesheet" href="koppeln.css">
+<script src="koppeln.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Werkbank-Proxy","url":"https://werkbank-proxy.ittrail.cloud/","inLanguage":["de","en"],"publisher":{"@type":"Organization","name":"IT-Trail GmbH","url":"https://www.ittrail.at/"}}</script>
+</head>
+<body>
+<a class="sprung js" href="#inhalt"><span lang="de">Zum Inhalt springen</span><span lang="en">Skip to content</span></a>
+<header class="kopf">
+  <p class="marke"><img src="werkbank.png" alt="" width="34" height="34">Werkbank</p>
+  <div class="sprache js" role="group" aria-label="Sprache, Language"><button type="button" lang="de">Deutsch</button><button type="button" lang="en">English</button></div>
+</header>
+<main class="tafel" id="inhalt" tabindex="-1">
+  <div class="wand verbunden still" aria-hidden="true">
+    <svg class="kabel" viewBox="0 0 1000 212" preserveAspectRatio="none">
+      <g class="fest"><path class="leitung" d="M100 46C290 46 330 150 500 150S710 46 900 46"/></g>
+    </svg>
+    <span class="schild mitte">Proxy</span>
+    <div class="seite links"><span class="schild"><span lang="de">Dein PC</span><span lang="en">Your PC</span></span><div class="reihe"><svg class="rund" viewBox="0 0 24 24"><path fill="#5E6E17" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 2.1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Z"/><text x="12" y="17.6" text-anchor="middle">FP</text></svg><svg class="rund" viewBox="0 0 24 24"><path fill="#923C88" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 2.1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Z"/><text x="12" y="17.6" text-anchor="middle">WK</text></svg><svg class="rund breit" viewBox="0 0 24 24"><path fill="#127274" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 2.1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Z"/><text x="12" y="17.6" text-anchor="middle">LW</text></svg></div></div>
+    <div class="seite rechts"><span class="schild"><span lang="de">Der andere PC</span><span lang="en">The other PC</span></span><div class="reihe"><svg class="rund" viewBox="0 0 24 24"><path fill="#2A52A2" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 2.1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Z"/><text x="12" y="17.6" text-anchor="middle">SL</text></svg><svg class="rund breit" viewBox="0 0 24 24"><path fill="#A8321F" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 2.1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Z"/><text x="12" y="17.6" text-anchor="middle">PK</text></svg><span class="haken"><svg class="rund" viewBox="0 0 24 24"><path fill="#5E6E17" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 2.1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Z"/><text x="12" y="17.6" text-anchor="middle">FP</text></svg></span><span class="haken"><svg class="rund" viewBox="0 0 24 24"><path fill="#923C88" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 2.1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Z"/><text x="12" y="17.6" text-anchor="middle">WK</text></svg></span><span class="haken breit"><svg class="rund" viewBox="0 0 24 24"><path fill="#127274" fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm0 2.1a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Z"/><text x="12" y="17.6" text-anchor="middle">LW</text></svg></span></div></div>
+  </div>
+  <h1><span lang="de">Dieser Server verbindet zwei Werkbanken</span><span lang="en">This server connects two copies of Werkbank</span></h1>
+  <article class="inhalt" lang="de">
+    <div class="haupt">
+      <p>Werkbank ist ein Windows-Programm, das Projekte und ihre Claude-Sitzungen an einem Ort zeigt. Zwei PCs können ihre Projekte miteinander teilen. Weil sie meist hinter verschiedenen Routern stehen, treffen sie sich hier.</p>
+      <!--nur-ittrail--><p>Das hier ist der öffentliche Proxy, den die IT-Trail GmbH betreibt. In Werkbank ist er voreingestellt. Er bleibt bis auf Weiteres online, kann aber jederzeit offline gehen. Eine Garantie für den Betrieb gibt es nicht. Wer unabhängig sein will, betreibt einen eigenen.</p><!--/nur-ittrail-->
+      <p class="hinweis">Du hast einen Einladungslink bekommen? Öffne ihn genau so, wie er ist. Diese Adresse allein genügt nicht, denn die Einladung steht hinter dem #.</p>
+    </div>
+    <section>
+      <h2>Was der Server sieht</h2>
+      <p>Er sieht, welche Geräte wann miteinander verbunden sind, von welcher IP&#8209;Adresse aus und wie viele Daten fließen.</p>
+    </section>
+    <div class="dazu">
+      <section><h2>Was er nicht sieht</h2><p>Namen, Projekte, Terminals und Dateien sind zwischen den beiden PCs verschlüsselt. Die Schlüssel liegen nur dort. Beim Verbinden vergleichen die Menschen sechs Ziffern, damit sich niemand dazwischensetzen kann.</p></section>
+      <section><h2>Einen eigenen Proxy verwenden</h2><p>In Werkbank steht die Adresse des Proxys unter „Verbindungen“. Wer einen eigenen betreibt, trägt ihn dort ein. Ohne Verbindung zu einem anderen PC braucht Werkbank gar keinen.</p></section>
+    </div>
+  </article>
+  <article class="inhalt" lang="en">
+    <div class="haupt">
+      <p>Werkbank is a Windows program that keeps projects and their Claude sessions in one place. Two PCs can share their projects with each other. As they usually sit behind different routers, they meet here.</p>
+      <!--nur-ittrail--><p>This is the public proxy run by IT-Trail GmbH. It is the default in Werkbank. It stays online until further notice but can go offline at any time. There is no service guarantee. If you want to be independent, run your own.</p><!--/nur-ittrail-->
+      <p class="hinweis">Did you receive an invitation link? Open it exactly as it is. This address alone is not enough, because the invitation comes after the #.</p>
+    </div>
+    <section>
+      <h2>What the server sees</h2>
+      <p>It sees which devices are connected to each other, when, from which IP address, and how much data flows.</p>
+    </section>
+    <div class="dazu">
+      <section><h2>What it does not see</h2><p>Names, projects, terminals and files are encrypted between the two PCs. The keys exist only there. When connecting, people compare six digits so that nobody can sit in between.</p></section>
+      <section><h2>Using your own proxy</h2><p>The proxy address is listed in Werkbank under “Connections”. If you run your own, enter it there. Without a connection to another PC, Werkbank needs no proxy at all.</p></section>
+    </div>
+  </article>
+</main>
+<footer class="fuss"><span>IT-Trail GmbH</span><a href="https://www.ittrail.at/impressum">Impressum</a><a href="https://www.ittrail.at/datenschutz">Datenschutz</a></footer>
+</body>
+</html>

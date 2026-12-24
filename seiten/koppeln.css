@@ -1,0 +1,135 @@
+/* Die Seiten des Werkbank-Proxys sehen aus wie das Programm: Hammerschlaglack, Lochwand, Blechschilder.
+   Gelb heißt dort „hier braucht es dich“. Deshalb ist hier nur der eine Knopf gelb. */
+:root {
+  --lack: #3E5246; --lack-hoch: #4C6255; --lack-tief: #2F4036; --lack-ink: #F1F4EA; --lack-ink2: #D5DED2;
+  --tisch: #F4F6F0; --tisch2: #E9EDE3; --ink: #17201B; --ink2: #4B584F; --linie: #C6CFC0; --linie2: #6F7C72;
+  --schild: #FFD02B; --schild-ink: #1C1902; --schild-tief: #D9A900; --fokus: #0B57D0; --leitung: #17201B;
+  --schrift: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --gravur: Bahnschrift, "DIN Alternate", "Segoe UI Variable Display", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --lack: #222C26; --lack-hoch: #2E3A33; --lack-tief: #18201B; --lack-ink: #E4EAE1; --lack-ink2: #B4C0B6; --tisch: #1A211D; --tisch2: #232B26; --ink: #E4EAE1; --ink2: #A8B4AB; --linie: #36413A; --linie2: #87948B; --fokus: #9CC4FF; --leitung: #0B0F0D; }
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, ol { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; font: 17px/1.55 var(--schrift); color: var(--ink); background: var(--lack) url("hammerschlag.png") 0 0 / 384px; }
+h1, h2 { font-family: var(--gravur); font-weight: 700; font-stretch: 90%; line-height: 1.15; text-wrap: balance; }
+h1 { padding: 32px 40px 0; font-size: clamp(30px, 4.4vw, 46px); }
+h1 span { display: block; }
+.sprung { position: fixed; z-index: 9; left: 12px; top: -80px; padding: 11px 16px; border-radius: 6px; background: #F1F4EA; color: #17201B; font-weight: 600; }
+.sprung:focus { top: 10px; }
+.tafel:focus { outline: 0; }
+h2 { font-size: 21px; margin-bottom: 8px; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* Zwei Sprachen in einer Datei: Ohne JavaScript stehen beide da, sonst nur die gewählte. */
+html[data-lang="de"] [lang="en"]:not(button), html[data-lang="en"] [lang="de"]:not(button), html:not([data-lang]) .wand [lang="en"], html:not([data-lang]) .js, [data-lang] .ohne-js { display: none; }
+/* Drei Lagen: Einladung da, keine da, beschädigt. */
+.fehlt, .kaputt, [data-lage="fehlt"] .da, [data-lage="kaputt"] .da { display: none; }
+html:not([data-lage]) .da, [data-lage="da"] .da, [data-lage="fehlt"] .fehlt, [data-lage="kaputt"] .kaputt { display: block; }
+:is([data-lage="fehlt"], [data-lage="kaputt"]) .haupt { grid-column: 1 / -1; }
+
+.kopf, .fuss { flex: none; width: 100%; max-width: 1120px; margin-inline: auto; padding: 0 28px; color: var(--lack-ink); }
+.kopf { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between; min-height: 64px; }
+.marke { display: flex; align-items: center; gap: 11px; font: 700 19px var(--gravur); font-stretch: 88%; }
+.marke img { display: block; border-radius: 7px; }
+.sprache { display: flex; gap: 4px; }
+.sprache button { min-width: 44px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--lack-ink); font-size: 15px; }
+.sprache button:hover { background: var(--lack-hoch); }
+.sprache button[aria-pressed="true"] { background: var(--lack-ink); color: #17201B; font-weight: 600; }
+.kopf :focus-visible, .fuss :focus-visible { outline-color: #fff; }
+
+.tafel { width: 100%; max-width: 1120px; margin-inline: auto; background: var(--tisch); box-shadow: 0 2px 10px rgb(0 0 0 / .45); overflow: hidden; }
+@media (min-width: 1160px) { .tafel { border-radius: 10px; } }
+
+/* ---------- Lochwand mit den zwei Schildern ---------- */
+.wand { position: relative; height: 212px; overflow: hidden; background: var(--lack-hoch) url("lochwand.png") 0 0 / 28px; box-shadow: 0 3px 8px rgb(0 0 0 / .35) inset, 0 -1px 0 rgb(0 0 0 / .4) inset; }
+.schild { display: block; width: fit-content; padding: 9px 30px 7px; border-radius: 5px; font: 700 23px/1.25 var(--gravur); font-stretch: 88%; white-space: nowrap; color: #17201B; --niete: #5D6A62;
+  background: radial-gradient(circle at 14px 50%, var(--niete) 3px, transparent 3.8px), radial-gradient(circle at calc(100% - 14px) 50%, var(--niete) 3px, transparent 3.8px), linear-gradient(178deg, #EEF1EA, #C5CEC3);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 -1px 0 rgb(0 0 0 / .3) inset, 0 3px 6px rgb(0 0 0 / .5); }
+.seite { position: absolute; z-index: 1; top: 25px; display: grid; gap: 24px; --rund: 62px; }
+.links { left: 40px; }
+.rechts { right: 40px; justify-items: end; }
+.mitte { position: absolute; z-index: 1; left: 50%; bottom: 40px; transform: translateX(-50%); }
+.reihe { display: flex; gap: 12px; }
+.rund { display: block; width: var(--rund); height: var(--rund); overflow: visible; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .5)); }
+.rund path { stroke: rgb(255 255 255 / .62); stroke-width: .7; }
+.rund text { font: 700 10.4px var(--gravur); font-stretch: 78%; fill: #fff; }
+/* Freier Haken: Hier hängt nach dem Verbinden ein Projekt der anderen Seite, erkennbar am kleinen Punkt */
+.haken { position: relative; width: var(--rund); height: var(--rund); border: 2px dashed var(--lack-ink2); border-radius: 50%; background: rgb(0 0 0 / .16); }
+.haken .rund { position: absolute; inset: -2px; }
+.haken::after { content: ""; position: absolute; right: 0; bottom: 0; width: 26%; height: 26%; border-radius: 50%; background: #6DB8F2; box-shadow: 0 0 0 2px #131A16; }
+.wand.verbunden .haken, body:has(.auf:is(:hover, :focus-visible)) .haken { border-color: transparent; }
+.kabel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.leitung, .glanz { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.leitung { stroke: var(--leitung); stroke-width: 7; }
+.glanz { stroke: rgb(255 255 255 / .22); stroke-width: 1.5; }
+.stecker { position: absolute; left: 56.3%; top: 74.5%; width: 46px; height: 22px; margin-top: -11px; transform: rotate(3deg); border-radius: 5px 3px 3px 5px; background: linear-gradient(#5B6760, #232C27 55%, #161D19); box-shadow: 0 2px 4px rgb(0 0 0 / .5); }
+.stecker::before, .stecker::after { content: ""; position: absolute; left: 100%; width: 15px; height: 4px; border-radius: 0 2px 2px 0; background: linear-gradient(#F3F5F0, #98A39B); }
+.stecker::before { top: 4px; } .stecker::after { bottom: 4px; }
+/* Wer den Knopf berührt, sieht, was er bewirkt: Das Kabel steckt, und die Projekte von drüben hängen auch hier. */
+.fest, .haken .rund, .haken::after { opacity: 0; }
+.wand.verbunden :is(.fest, .haken .rund), .wand.verbunden .haken::after, body:has(.auf:is(:hover, :focus-visible)) :is(.fest, .haken .rund), body:has(.auf:is(:hover, :focus-visible)) .haken::after { opacity: 1; }
+.wand.verbunden :is(.lose, .stecker), body:has(.auf:is(:hover, :focus-visible)) :is(.lose, .stecker) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .haken .rund { transform-origin: 50% 16%; }
+  body:has(.auf:is(:hover, :focus-visible)) .haken .rund, .wand.verbunden:not(.still) .haken .rund { animation: pendeln 900ms cubic-bezier(.3, 0, .4, 1) 1; }
+  @keyframes pendeln { 0% { transform: translateY(-8px) rotate(0) } 20% { transform: rotate(10deg) } 45% { transform: rotate(-6deg) } 70% { transform: rotate(3deg) } 100% { transform: none } }
+}
+
+/* ---------- Inhalt ---------- */
+.inhalt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 26px 56px; padding: 16px 40px 44px; }
+p, li { text-wrap: pretty; }
+.haupt > p { max-width: 58ch; }
+.haupt > p + p { margin-top: 12px; }
+.haupt > p + p.hinweis { margin-top: 22px; }
+.tasten { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0 12px; }
+.auf, .kopie { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 2px 26px 0; border-radius: 8px; font: 700 20px/1.2 var(--gravur); font-stretch: 92%; text-decoration: none; }
+.auf { color: var(--schild-ink); --flaeche: var(--schild); --rand: 4px; padding-bottom: 4px;
+  background: linear-gradient(to top, var(--schild-tief) var(--rand), var(--flaeche) var(--rand)); box-shadow: 0 1px 0 #FFEFA8 inset, 0 2px 5px rgb(0 0 0 / .4); }
+.auf:hover { --flaeche: #FFDB5C; }
+.auf:active { --rand: 2px; transform: translateY(2px); box-shadow: 0 1px 0 #FFEFA8 inset, 0 1px 2px rgb(0 0 0 / .4); }
+.kopie { background: none; border: 2px solid var(--linie2); min-width: 178px; }
+.kopie:hover { background: var(--tisch2); }
+.klein { color: var(--ink2); font-size: 15px; }
+.hinweis { margin-top: 22px; padding: 12px 16px; border-radius: 7px; background: var(--tisch2); }
+.schritte { padding-left: 0; list-style: none; counter-reset: s; }
+.schritte li { position: relative; padding-left: 44px; counter-increment: s; }
+.schritte li + li { margin-top: 14px; }
+.schritte li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 29px; height: 29px; padding-top: 2px; border-radius: 50%; border: 2px solid var(--linie2); font: 700 16px/1 var(--gravur); }
+.dazu { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; padding-top: 26px; border-top: 1px solid var(--linie); }
+.dazu p + p { margin-top: 8px; }
+.einspaltig { max-width: 66ch; }
+
+.fuss { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; margin-top: auto; padding-block: 16px 22px; font-size: 15px; }
+.fuss a { display: inline-flex; align-items: center; min-height: 40px; }
+.fuss span { margin-right: auto; }
+
+@media (max-width: 900px) { .breit { display: none; } }
+@media (max-width: 820px) {
+  h1 { padding: 24px 22px 0; }
+  .inhalt { grid-template-columns: minmax(0, 1fr); padding: 12px 22px 34px; }
+  .dazu { grid-template-columns: minmax(0, 1fr); }
+  .kopf, .fuss { padding-inline: 22px; }
+  .seite { --rund: 48px; }
+  .wand { height: 186px; }
+  .links { left: 22px; } .rechts { right: 22px; }
+}
+@media (max-width: 480px) {
+  .kopf { min-height: 56px; }
+  .sprache button { padding: 0 9px; }
+  .wand { height: 144px; }
+  .seite { --rund: 36px; top: 20px; gap: 17px; }
+  .reihe { gap: 7px; }
+  .schild { padding: 7px 22px 5px; font-size: 16px; }
+  .mitte { bottom: 20px; }
+  .stecker { left: 55%; width: 26px; height: 14px; margin-top: -7px; }
+  .stecker::before, .stecker::after { width: 8px; height: 3px; } .stecker::before { top: 2px; } .stecker::after { bottom: 2px; }
+  .auf, .kopie { width: 100%; }
+}
+@media (forced-colors: active) { .auf, .schild { border: 2px solid; } }
