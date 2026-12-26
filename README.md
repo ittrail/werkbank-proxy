@@ -169,7 +169,7 @@ The page only answers over https, so the web server in front has to set `X-Forwa
 
 | Repository | What it is |
 |---|---|
-| [werkbank](https://github.com/ittrail/werkbank) | The Windows program, its core and the language that proxy and devices speak |
+| [werkbank](https://github.com/ittrail/werkbank) | The program with a window, its core and the language that proxy and devices speak |
 | [werkbank-headless](https://github.com/ittrail/werkbank-headless) | The service without a window for Windows, macOS and Linux |
 | **werkbank-proxy** (this one) | The relay through which the devices find each other |
 | [werkbank-client-kern](https://github.com/ittrail/werkbank-client-kern) | The shared Rust core of the two apps |

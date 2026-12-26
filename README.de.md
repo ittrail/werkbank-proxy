@@ -211,7 +211,7 @@ Im Protokoll stehen von Kennungen höchstens die ersten vier Zeichen.
 
 | Repo | Inhalt |
 |---|---|
-| [werkbank](https://github.com/ittrail/werkbank) | Das Windows-Programm, sein Kern und die Sprache, die Proxy und Geräte miteinander sprechen |
+| [werkbank](https://github.com/ittrail/werkbank) | Das Programm mit Fenster, sein Kern und die Sprache, die Proxy und Geräte miteinander sprechen |
 | [werkbank-headless](https://github.com/ittrail/werkbank-headless) | Der Dienst ohne Fenster für Windows, macOS und Linux |
 | **werkbank-proxy** (dieses) | Der Vermittler, über den die Geräte einander finden |
 | [werkbank-client-kern](https://github.com/ittrail/werkbank-client-kern) | Der gemeinsame Rust-Kern der beiden Apps |
